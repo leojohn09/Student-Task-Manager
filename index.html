@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <h2>StudyFlow</h2>
+            </div>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active" data-filter="all">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#" class="nav-link" data-filter="pending">
+                    <span>◷</span> My Tasks
+                </a>
+                <a href="#" class="nav-link" data-filter="completed">
+                    <span>✓</span> Completed
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">💡</div>
+                    <h3>Stay Focused!</h3>
+                    <p>Small steps every day lead to big results.</p>
+                </div>
+                <p class="copyright">© 2026 StudyFlow</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome-text">WELCOME BACK 👋</p>
+                    <h1>My Dashboard</h1>
+                    <p class="subtitle">Manage your tasks and achieve your goals.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">S</div>
+                    <div>
+                        <h4>Student</h4>
+                        <p>My Workspace</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon purple">▦</span>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>All your tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Tasks</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Tasks to complete</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Successfully finished</p>
+                </div>
+
+            </section>
+
+            <!-- Add Task -->
+            <section class="task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Add New Task</h2>
+                        <p>Create a new task for your daily schedule.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="taskTitle">Task Title</label>
+                            <input
+                                type="text"
+                                id="taskTitle"
+                                placeholder="Enter your task..."
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskCategory">Category</label>
+                            <select id="taskCategory">
+                                <option value="Study">Study</option>
+                                <option value="Assignment">Assignment</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Project">Project</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="taskDate">Due Date</label>
+                            <input type="date" id="taskDate" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="add-button">
+                        + Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Task List -->
+            <section class="task-section task-list-section">
+
+                <div class="section-heading task-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Track your daily activities.</p>
+                    </div>
+
+                    <select id="filterCategory" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="Study">Study</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Project">Project</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+                <div id="emptyMessage" class="empty-message">
+                    <div>📝</div>
+                    <h3>No tasks found</h3>
+                    <p>Add a new task to get started!</p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
